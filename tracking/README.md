@@ -34,6 +34,8 @@ Or ask the agent to refresh while logged in in the Cursor browser; exports land 
 - [`leetcode-ac-slugs.json`](leetcode-ac-slugs.json)
 - [`algomaster-progress.json`](algomaster-progress.json)
 
+When you import a single problem (Cursor skill **import-leetcode-solution**), the agent should mark **AM-300** complete on AlgoMaster for any slug on that sheet, then refresh `algomaster-progress.json` before running `sync_progress.py`.
+
 ## Revision cards
 
 When a problem is marked solved, add (or ask the agent to add) `revision-cards/<slug>.md` using [`revision-cards/_template.md`](../revision-cards/_template.md).

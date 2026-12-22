@@ -47,13 +47,8 @@ def main(argv: list[str]) -> int:
         encoding="utf-8",
     )
     print(slug)
-    print(f"Next: fetch AC submission for slug `{slug}` on leetcode.com (logged-in browser),")
-    print("append to tracking/leetcode-submissions-export.json, then run:")
-    print("  python3 scripts/import_leetcode_submissions.py")
-    print("  python3 scripts/bootstrap_revision_hints.py  # optional if new slug")
-    print("  python3 scripts/generate_revision_cards.py")
-    print("  python3 scripts/render_dsa_track.py")
-    print("  python3 scripts/sync_progress.py")
+    print(f"Next: see .cursor/skills/import-leetcode-solution/SKILL.md")
+    print(f"  python3 scripts/algomaster_catalog_lookup.py {slug}")
     return 0
 
 
