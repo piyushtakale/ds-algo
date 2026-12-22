@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class Solution {
     public boolean isSubsequence(String s, String t) {
         int i = 0;
@@ -10,3 +12,4 @@ class Solution {
         else return false;
     }
 }
+

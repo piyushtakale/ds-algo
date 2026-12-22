@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class Solution {
     public int removeDuplicates(int[] nums) {
         int k = 1;
@@ -13,3 +15,4 @@ class Solution {
         return k;
     }
 }
+

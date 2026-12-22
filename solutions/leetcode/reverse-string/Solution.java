@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class Solution {
     public void reverseString(char[] s) {
         int n = s.length;
@@ -8,3 +10,4 @@ class Solution {
         }
     }
 }
+

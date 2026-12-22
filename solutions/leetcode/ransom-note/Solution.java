@@ -1,3 +1,7 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
+import java.util.*;
+
 class Solution {
     public boolean canConstruct(String ransomNote, String magazine) {
                 HashMap<Character, Integer> map = new HashMap<>();
@@ -20,3 +24,4 @@ class Solution {
         return true;
     }
 }
+

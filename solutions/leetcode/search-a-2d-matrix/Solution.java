@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class Solution {
     public boolean searchMatrix(int[][] mat, int target) {
         
@@ -32,3 +34,4 @@ class Solution {
         return false;
     }
 }
+

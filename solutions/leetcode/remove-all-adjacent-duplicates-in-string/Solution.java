@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class Solution {
     public String removeDuplicates(String s) {
         char stack[] = new char[s.length()];
@@ -16,3 +18,4 @@ class Solution {
         return pointer >-1 ? new String(stack, 0, pointer + 1): "";
     }
 }
+

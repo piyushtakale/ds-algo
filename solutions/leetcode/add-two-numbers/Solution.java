@@ -1,13 +1,22 @@
-/**
- * Definition for singly-linked list.
- * public class ListNode {
- *     int val;
- *     ListNode next;
- *     ListNode() {}
- *     ListNode(int val) { this.val = val; }
- *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
- * }
- */
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
+// ListNode definition for local compile (LeetCode provides this on the site).
+class ListNode {
+    int val;
+    ListNode next;
+
+    ListNode() {}
+
+    ListNode(int val) {
+        this.val = val;
+    }
+
+    ListNode(int val, ListNode next) {
+        this.val = val;
+        this.next = next;
+    }
+}
+
 class Solution {
     public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
         ListNode temp1 = l1, temp2 = l2;
@@ -48,5 +57,17 @@ class Solution {
         }
         return head.next;
         
+    }
+    // Local smoke test (not part of LeetCode submission)
+    public static void main(String[] args) {
+        ListNode a = new ListNode(2, new ListNode(4, new ListNode(3)));
+        ListNode b = new ListNode(5, new ListNode(6, new ListNode(4)));
+        ListNode sum = new Solution().addTwoNumbers(a, b);
+        StringBuilder sb = new StringBuilder();
+        for (ListNode n = sum; n != null; n = n.next) {
+            if (sb.length() > 0) sb.append(',');
+            sb.append(n.val);
+        }
+        System.out.println(sb); // expected 7,0,8
     }
 }

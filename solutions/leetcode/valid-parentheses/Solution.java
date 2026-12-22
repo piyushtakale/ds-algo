@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class Solution {
     public boolean isValid(String s) {
         char arr[] = s.toCharArray();
@@ -25,3 +27,4 @@ class Solution {
         return pointer == -1;
     }
 }
+

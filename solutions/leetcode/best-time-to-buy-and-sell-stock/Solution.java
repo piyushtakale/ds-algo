@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class Solution {
     public int maxProfit(int[] prices) {
         int profit = 0;
@@ -12,3 +14,4 @@ class Solution {
         return profit;
     }
 }
+

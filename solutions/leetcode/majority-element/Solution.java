@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class Solution {
     public int majorityElement(int[] nums) {
         int a = nums[0];
@@ -14,3 +16,4 @@ class Solution {
         return a;
     }
 }
+

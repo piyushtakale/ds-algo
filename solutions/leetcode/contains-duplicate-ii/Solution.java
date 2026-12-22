@@ -1,3 +1,7 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
+import java.util.*;
+
 class Solution {
     public boolean containsNearbyDuplicate(int[] nums, int k) {
         HashSet<Integer> set = new HashSet<>();
@@ -14,3 +18,4 @@ class Solution {
         return false;
     }
 }
+

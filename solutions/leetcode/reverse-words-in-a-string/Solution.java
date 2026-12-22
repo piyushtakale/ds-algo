@@ -1,4 +1,8 @@
-import java.lang.String;
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
+import java.util.*;
+import java.util.Arrays;
+
 class Solution {
     public String reverseWords(String s) {
 
@@ -24,3 +28,4 @@ class Solution {
         return String.join(" ", Arrays.copyOfRange(arr, 0, c));
     }
 }
+

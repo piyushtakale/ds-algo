@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class Solution {
     public int search(int[] nums, int target) {
         boolean saral = false;
@@ -29,3 +31,4 @@ class Solution {
         return -1;
     }
 }
+

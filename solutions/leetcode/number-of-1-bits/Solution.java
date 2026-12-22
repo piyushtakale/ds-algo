@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class Solution {
     public int hammingWeight(int n) {
         int count = 0;
@@ -10,3 +12,4 @@ class Solution {
         return count;
     }
 }
+

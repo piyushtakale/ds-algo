@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class Solution {
     public boolean isPalindrome(String s) {
 char arr[] = s.toLowerCase().replaceAll("[^a-z0-9]", "").toCharArray();
@@ -16,3 +18,4 @@ char arr[] = s.toLowerCase().replaceAll("[^a-z0-9]", "").toCharArray();
         return true;
     }
 }
+

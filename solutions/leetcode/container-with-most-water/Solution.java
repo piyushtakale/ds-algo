@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class Solution {
     public int maxArea(int[] height) {
         
@@ -19,3 +21,4 @@ class Solution {
         return max;
     }
 }
+

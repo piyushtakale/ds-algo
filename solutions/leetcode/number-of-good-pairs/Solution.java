@@ -1,3 +1,7 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
+import java.util.*;
+
 class Solution {
     public int numIdenticalPairs(int[] nums) {
         HashMap<Integer, Integer> map = new HashMap<>();

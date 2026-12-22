@@ -1,3 +1,7 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
+import java.util.*;
+
 class Solution {
     public int[] twoSum(int[] nums, int target) {
         Map<Integer, Integer> map = new HashMap<>();
@@ -8,5 +12,11 @@ class Solution {
             map.put(nums[i], i);
         }
         return new int[]{0 ,0};
+    }
+    // Local smoke test (not part of LeetCode submission)
+    public static void main(String[] args) {
+        Solution s = new Solution();
+        int[] out = s.twoSum(new int[] {2, 7, 11, 15}, 9);
+        System.out.println(out[0] + "," + out[1]); // expected 0,1
     }
 }

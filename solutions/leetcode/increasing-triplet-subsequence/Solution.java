@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class Solution {
     public boolean increasingTriplet(int[] nums) {
         double max = Double.NEGATIVE_INFINITY;
@@ -17,3 +19,4 @@ class Solution {
         return false;
     }
 }
+

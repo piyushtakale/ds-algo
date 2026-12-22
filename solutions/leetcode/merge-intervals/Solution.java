@@ -1,3 +1,8 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
+import java.util.*;
+import java.util.Arrays;
+
 class Solution {
     public int[][] merge(int[][] intervals) {
         Arrays.sort(intervals, (a,b) -> a[0] - b[0]);
@@ -24,3 +29,4 @@ class Solution {
         return res;
     }
 }
+

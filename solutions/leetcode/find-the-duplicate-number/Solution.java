@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class Solution {
     public int findDuplicate(int[] arr) {
         int dupli = -1;
@@ -22,3 +24,4 @@ class Solution {
         return dupli;
     }
 }
+

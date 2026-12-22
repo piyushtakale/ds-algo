@@ -1,4 +1,7 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
 
+import java.util.*;
+import java.util.Map.Entry;
 
 import java.util.Map.Entry;
 class Solution {
@@ -42,3 +45,4 @@ class Solution {
         return min;
     }
 }
+

@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class Solution {
     public int reverseBits(int n) {
         int reverse = 0;
@@ -13,3 +15,4 @@ class Solution {
         return reverse << 1;
     }
 }
+

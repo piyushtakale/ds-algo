@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class Solution {
     public double findMaxAverage(int[] nums, int k) {
         double max = Double.NEGATIVE_INFINITY;
@@ -14,3 +16,4 @@ class Solution {
         return max;
     }
 }
+

@@ -1,3 +1,7 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
+import java.util.*;
+
 class Solution {
     public boolean isIsomorphic(String s, String t) {
         HashMap<Character,Character> map = new HashMap<>();
@@ -20,3 +24,4 @@ class Solution {
         return true;
     }
 }
+

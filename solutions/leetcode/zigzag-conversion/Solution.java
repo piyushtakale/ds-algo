@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class Solution {
     public String convert(String s, int numRows) {
         int n = s.length();
@@ -44,3 +46,4 @@ class Solution {
 
     }
 }
+

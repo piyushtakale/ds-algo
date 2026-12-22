@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class Solution {
     public int[] productExceptSelf(int[] nums) {
         int arr[] = new int[nums.length];
@@ -18,3 +20,4 @@ class Solution {
         return arr;
     }
 }
+

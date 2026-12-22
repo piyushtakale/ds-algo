@@ -1,3 +1,7 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
+import java.util.*;
+
 class Solution {
     public List<List<String>> groupAnagrams(String[] strs) {
                        Map<String, List<String>> anagramMap = new HashMap<>();
@@ -27,3 +31,4 @@ class Solution {
         return new ArrayList<>(anagramMap.values());
     }
 }
+

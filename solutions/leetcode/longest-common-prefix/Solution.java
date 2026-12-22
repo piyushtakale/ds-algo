@@ -1,3 +1,8 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
+import java.util.*;
+import java.util.Arrays;
+
 class Solution {
     public String longestCommonPrefix(String[] strs) {
         StringBuilder answer = new StringBuilder();
@@ -17,3 +22,4 @@ class Solution {
         return answer.toString();
     }
 }
+

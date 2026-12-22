@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class MyHashMap {
     int keys[];
     int values[];
@@ -32,3 +34,15 @@ class MyHashMap {
  * int param_2 = obj.get(key);
  * obj.remove(key);
  */
+
+// Local smoke test wrapper (not part of LeetCode submission)
+class Solution {
+    public static void main(String[] args) {
+        MyHashMap map = new MyHashMap();
+        map.put(1, 10);
+        System.out.println(map.get(1)); // expected 10
+        map.remove(1);
+        System.out.println(map.get(1)); // expected -1
+    }
+}
+

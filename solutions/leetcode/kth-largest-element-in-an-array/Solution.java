@@ -1,19 +1,14 @@
-
-
-import java.lang.reflect.Array;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Scanner;
+// ----- Local compile/run support (not part of LeetCode submission) -----
 
 public class Solution {
 
-    public static int findKthLargest(int[] arr, int k){
-        int n = arr.length;
+    public int kthLargest(int[] nums, int k){
+        int n = nums.length;
 
         int[] heap = new int[k];
-        heap[0] = arr[0];
+        heap[0] = nums[0];
         for(int i = 1; i < k; i++){
-            heap[i] = arr[i];
+            heap[i] = nums[i];
             int child = i;
             int parent = (i + 1) / 2 - 1 ;
 
@@ -24,15 +19,15 @@ public class Solution {
             }
         }
         for(int i = k ; i < n; i++){
-            if(heap[0] < arr[i]){
-                heap[0] = arr[i];
+            if(heap[0] < nums[i]){
+                heap[0] = nums[i];
                 adjustDown(heap, 0);
             }
         }
         return heap[0];
     }
 
-    public static void adjustDown(int[] arr, int parent){
+    private void adjustDown(int[] arr, int parent){
         int size = arr.length - 1;
         int left = parent * 2 + 1;
         int right = parent * 2 + 2;
@@ -53,12 +48,17 @@ public class Solution {
         }
     }
 
-    public static void swap(int[] arr, int j, int i){
+    private static void swap(int[] arr, int j, int i){
         int temp = arr[j];
         arr[j] = arr[i];
         arr[i] = temp;
     }
-
-    
+    // Local smoke test (not part of LeetCode submission)
+    public static void main(String[] args) {
+        Solution s = new Solution();
+        int[] nums = {3, 2, 1, 5, 6, 4};
+        System.out.println(s.kthLargest(nums, 2)); // expected 5
+    }
 
 }
+

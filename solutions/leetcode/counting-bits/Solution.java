@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class Solution {
     public int[] countBits(int n) {
         int counts[] = new int[n+1];
@@ -9,3 +11,4 @@ class Solution {
         return counts;
     }
 }
+

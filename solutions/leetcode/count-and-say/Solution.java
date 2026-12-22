@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class Solution {
     public String countAndSay(int n) {
         if (n == 1) {
@@ -20,3 +22,4 @@ class Solution {
         return res;
     }
 }
+

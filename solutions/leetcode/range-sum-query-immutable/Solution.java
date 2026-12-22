@@ -1,3 +1,5 @@
+// ----- Local compile/run support (not part of LeetCode submission) -----
+
 class NumArray {
     int [] sums;
     public NumArray(int[] nums) {
@@ -18,8 +20,12 @@ class NumArray {
     }
 }
 
-/**
- * Your NumArray object will be instantiated and called as such:
- * NumArray obj = new NumArray(nums);
- * int param_1 = obj.sumRange(left,right);
- */
+// Local smoke test wrapper (not part of LeetCode submission)
+class Solution {
+    public static void main(String[] args) {
+        NumArray arr = new NumArray(new int[] {-2, 0, 3, -5, 2, -1});
+        System.out.println(arr.sumRange(0, 2)); // expected 1
+        System.out.println(arr.sumRange(2, 5)); // expected -1
+    }
+}
+
