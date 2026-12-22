@@ -12,7 +12,7 @@ Data structures and algorithms in **C++**, **Java**, and **Python**, plus struct
 | LeetCode solutions (your AC code) | [`solutions/leetcode/`](solutions/leetcode/) |
 | Quick revision (no code) | [`revision-cards/`](revision-cards/) |
 
-The job prep files (`00_INDEX`, schedule, DSA/HLD tracks) describe your **overall goal**: 300+ DSA problems, system design, project work, and job search on a 16-week calendar. This repo is the **DSA execution home**: code, AM-300 checklist, and revision notes.
+The job prep files (`00_INDEX`, schedule, DSA track) describe your **overall goal**: 300+ DSA problems, system design, project work, and job search on a 16-week calendar. This repo is the **DSA execution home**: code, AM-300 checklist, and revision notes.
 
 ## Quick start
 

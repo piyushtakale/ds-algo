@@ -17,8 +17,7 @@ ds-algo/job-prep/                   # mirrored from piyushtakale/fitness (see jo
 ├── 00_README.md                    # Start here! Overview and how to use
 ├── 01_16Week_Schedule.md           # Week-by-week detailed schedule
 ├── 02_DSA_Track.md                 # 300+ DSA problems by pattern
-├── 03_HLD_Track.md                 # HLD curriculum + 20 problems. Study from this file
-├── 04_LLD_Track.md                 # LLD curriculum + 20 problems. Study from this file
+├── 04_LLD_Track.md                 # LLD curriculum + 20 problems (fitness mirror only)
 ├── 05_MachineCoding_Track.md       # 30 machine coding problems (20 frequent + 10 unique)
 ├── 06_Swiggy_Project_Track.md      # Complete microservices project plan
 ├── 07_JobSearch_Profile_Track.md   # Resume, LinkedIn, applications, networking
@@ -26,7 +25,7 @@ ds-algo/job-prep/                   # mirrored from piyushtakale/fitness (see jo
 └── 09_Progress_Tracking.md         # Weekly reviews, monthly checkpoints, metrics
 ```
 
-`master_system_design_lld_curriculum_index.md` is the source snapshot. Study from `03_HLD_Track.md` and `04_LLD_Track.md`.
+HLD and other design tracks are in the upstream [fitness job-prep folder](https://github.com/piyushtakale/fitness/tree/main/build-what-matters/skill-growth/sde2-sde3-job-prep) (`03_HLD_Track.md`, `04_LLD_Track.md`, etc.). This repo keeps the DSA track and solutions.
 
 ## 📅 Weekly Rhythm
 
@@ -51,12 +50,9 @@ ds-algo/job-prep/                   # mirrored from piyushtakale/fitness (see jo
 - **Weekly target**: 25-30 problems (Weeks 1-8), 20-25 problems (Weeks 9-16)
 - **Success metric**: 300+ problems by Week 16, confident with medium problems in <30 min
 
-### HLD Track (03_HLD_Track.md)
+### HLD Track
 
-- **Scheduled curriculum:** beginner M.01–M.20 (Weeks 1–4) and intermediate M.21–M.46 (Weeks 4–15). Expert M.47–M.73 is reference only
-- **10 frequent designs, all scheduled:** TinyURL, News Feed, WhatsApp, YouTube, Notification, Uber, Swiggy, Dropbox, Amazon, Web Crawler
-- **3 unique designs scheduled:** Stock Trading, Job Scheduler, Collaborative Editor. The other 7 unique problems are a bank
-- **Success metric:** Defend the frequent problems at SDE3 depth. Food delivery is the Week 16 mock
+- Study from [`03_HLD_Track.md`](https://github.com/piyushtakale/fitness/blob/main/build-what-matters/skill-growth/sde2-sde3-job-prep/03_HLD_Track.md) in the fitness repo (not mirrored here).
 
 ### LLD Track (04_LLD_Track.md)
 

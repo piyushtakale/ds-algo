@@ -42,7 +42,7 @@ Instead of doing everything every day, each day focuses on **one main stream**:
 |------|---------|
 | `01_16Week_Schedule.md` | Week-by-week schedule with daily focus |
 | `02_DSA_Track.md` | DSA patterns, problems, weekly targets |
-| `03_HLD_Track.md` | HLD topics and 20 problems |
+| `03_HLD_Track.md` | HLD topics and 20 problems ([fitness repo](https://github.com/piyushtakale/fitness/tree/main/build-what-matters/skill-growth/sde2-sde3-job-prep) only) |
 | `04_LLD_Track.md` | LLD topics and 20 problems |
 | `05_MachineCoding_Track.md` | 30 machine coding problems |
 | `06_Swiggy_Project_Track.md` | Complete microservices project plan |

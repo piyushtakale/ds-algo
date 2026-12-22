@@ -14,7 +14,7 @@
 
 **Job-search rule after Week 4:** Check alerts every day (5-10 min), apply/tailor/profile work on alternate dates for ~30 min. Never wait for a weekly "job-search day."
 
-**Friday rule:** The first 60–75 minutes are the HLD module cluster from `03_HLD_Track.md`. The rest is the AI task in `08_AI_Agentic_Dev_Track.md`. If the day runs long, shorten the AI task. Do not drop the design block. LLD stays on Thursday.
+**Friday rule:** The first 60–75 minutes are the HLD module cluster from [`03_HLD_Track.md`](https://github.com/piyushtakale/fitness/blob/main/build-what-matters/skill-growth/sde2-sde3-job-prep/03_HLD_Track.md) in the fitness repo. The rest is the AI task in `08_AI_Agentic_Dev_Track.md`. If the day runs long, shorten the AI task. Do not drop the design block. LLD stays on Thursday.
 
 **Design scope:** Beginner modules M.01–M.20 and intermediate modules M.21–M.46 are the whole HLD curriculum for these 16 weeks. Expert modules M.47–M.73 stay unread unless a mock exposes that gap. Machine-coding Thursdays are unchanged.
 
