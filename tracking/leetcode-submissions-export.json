@@ -1,0 +1,328 @@
+{
+  "fetched_at": "2026-12-22",
+  "submissions": [
+    {
+      "code": "class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        Map<Integer, Integer> map = new HashMap<>();\n        for(int i = 0 ; i < nums.length; i++){\n            if(map.containsKey(target - nums[i])){\n                return new int[]{map.get(target - nums[i]), i};\n            }\n            map.put(nums[i], i);\n        }\n        return new int[]{0 ,0};\n    }\n}",
+      "lang": "java",
+      "slug": "two-sum",
+      "submissionId": "471748962",
+      "title": "Two Sum"
+    },
+    {
+      "code": "/**\n * Definition for singly-linked list.\n * public class ListNode {\n *     int val;\n *     ListNode next;\n *     ListNode() {}\n *     ListNode(int val) { this.val = val; }\n *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }\n * }\n */\nclass Solution {\n    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {\n        ListNode temp1 = l1, temp2 = l2;\n        ListNode head = new ListNode();\n        ListNode temp = head;\n        int prevsum = 0;\n        while(temp1 != null && temp2 != null){\n            int num = temp1.val + temp2.val + prevsum;\n            temp1 = temp1.next;\n            temp2 = temp2.next;\n            temp.next = new ListNode();\n            temp.next.val = num % 10; \n            prevsum = num / 10;\n            temp = temp.next;\n        }\n        \n        while(temp1 != null){\n            int num = temp1.val + prevsum;\n            temp1 = temp1.next;\n            temp.next = new ListNode();\n            temp.next.val = num % 10; \n            prevsum = num / 10;\n            temp = temp.next;\n        }\n        \n        while(temp2 != null){\n            int num = temp2.val + prevsum;\n            temp2 = temp2.next;\n            temp.next = new ListNode();\n            temp.next.val = num % 10; \n            prevsum = num / 10;\n            temp = temp.next;\n        }\n        \n        if(prevsum != 0){\n            temp.next = new ListNode();\n            temp.next.val = prevsum;\n        }\n        return head.next;\n        \n    }\n}",
+      "lang": "java",
+      "slug": "add-two-numbers",
+      "submissionId": "471772696",
+      "title": "Add Two Numbers"
+    },
+    {
+      "code": "class Solution {\n    public int lengthOfLongestSubstring(String s) {\n        if(s.equals(\"\")) return 0;\n        if(s.trim().length() == 0) return 1;\n        \n        int arr[] = new int[128];\n        for(int i = 0; i < 128 ;i++){\n            arr[i] = -1;\n        }\n        int start= 0;\n        int len = 0;\n        for(int i=0;i<s.length();i++){\n            int c = (int) s.charAt(i);\n            if(arr[c] != -1){\n                if(arr[c]>=start){\n                    \n                    start = arr[c] + 1;\n                }\n            }\n            arr[c] = i;\n            len = Math.max(len, i - start + 1);\n        }\n        \n        return len;\n        \n        \n    }\n}",
+      "lang": "java",
+      "slug": "longest-substring-without-repeating-characters",
+      "submissionId": "472670991",
+      "title": "Longest Substring Without Repeating Characters"
+    },
+    {
+      "code": "class Solution {\n    public String convert(String s, int numRows) {\n        int n = s.length();\n        if (numRows > 1 && numRows < n) {\n            char ans[] = new char[n];\n            char og[] = s.toCharArray();\n\n            int j = getJumpPoint(0, n, numRows);\n            int jumper = j;\n            int jumpera = j;\n            int jumperb = j;\n            int row = 0;\n            ans[0] = og[0];\n            for (int c = 1; c < n; c++) {\n                if (j >= n) {\n                    j = ++row;\n                    jumpera = jumpera - 2;\n                    jumper = jumpera;\n                    jumperb = getJumpPoint(0, n, numRows) - jumpera;\n                    if (jumper < 1) {\n                        jumper = getJumpPoint(0, n, numRows);\n                        jumpera = jumper;\n                        jumperb = jumper;\n                    }\n\n                }\n                ans[c] = og[j];\n                j += jumper;\n\n                if (jumper == jumpera)\n                    jumper = jumperb;\n                else\n                    jumper = jumpera;\n\n            }\n            return new String(ans);\n        }\n\n        return s;\n    }\n\n    public int getJumpPoint(int i, int l, int row) {\n        return (row - 1) * 2;\n\n    }\n}",
+      "lang": "java",
+      "slug": "zigzag-conversion",
+      "submissionId": "1746682082",
+      "title": "Zigzag Conversion"
+    },
+    {
+      "code": "class Solution {\n    public int reverse(int x) {\n        long y = 0;\n        \n        while(x != 0){\n            y = (y * 10) + (x % 10);\n            x /= 10;\n        }\n        return y > Integer.MAX_VALUE || y < Integer.MIN_VALUE ? 0 : (int) y;\n    }\n}",
+      "lang": "java",
+      "slug": "reverse-integer",
+      "submissionId": "493122221",
+      "title": "Reverse Integer"
+    },
+    {
+      "code": "class Solution {\n    public boolean isPalindrome(int x) {\n        if(x < 0) return false;\n        int temp = x;\n        int palin = 0;\n        while(temp > 0){\n            palin = palin * 10 + (temp % 10);\n            temp = temp / 10;\n        }\n        return x == palin;\n    }\n}",
+      "lang": "java",
+      "slug": "palindrome-number",
+      "submissionId": "1761834859",
+      "title": "Palindrome Number"
+    },
+    {
+      "code": "class Solution {\n    public int maxArea(int[] height) {\n        \n        int max = Integer.MIN_VALUE;\n        int left = 0, right = height.length - 1;\n       \n        while(left < right){\n            \n            max = Math.max(max, Math.min(height[left], height[right]) * (right - left));\n            \n            if(height[left] < height[right]){\n                left++;\n            }\n            else{\n                right--;\n            }\n        }\n        \n        return max;\n    }\n}",
+      "lang": "java",
+      "slug": "container-with-most-water",
+      "submissionId": "520620948",
+      "title": "Container With Most Water"
+    },
+    {
+      "code": "class Solution {\n    public String longestCommonPrefix(String[] strs) {\n        StringBuilder answer = new StringBuilder();\n\n        Arrays.sort(strs);\n        String first = strs[0];\n        String last = strs[strs.length - 1];\n\n        for(int i = 0; i< first.length(); i++){\n            if(first.charAt(i) != last.charAt(i)){\n                return answer.toString();\n            } else{\n                answer.append(first.charAt(i));\n            }\n        }\n\n        return answer.toString();\n    }\n}",
+      "lang": "java",
+      "slug": "longest-common-prefix",
+      "submissionId": "1741514321",
+      "title": "Longest Common Prefix"
+    },
+    {
+      "code": "class Solution {\n    public boolean isValid(String s) {\n        char arr[] = s.toCharArray();\n        char stack[] = new char[s.length()];\n        int pointer = -1;\n        for(char c: arr) {\n            if(c == '{' || c == '[' || c == '('){\n                stack[++pointer] = c;\n            }\n            else if(pointer == -1) return false;\n            else if(c == '}'){\n                if(stack[pointer] != '{') return false;\n                else pointer--;\n            }\n            else if(c == ']'){\n                if(stack[pointer] != '[') return false;\n                else pointer--;\n            }\n            else{\n                if(stack[pointer] != '(') return false;\n                else pointer--;\n            }\n        }\n\n        return pointer == -1;\n    }\n}",
+      "lang": "java",
+      "slug": "valid-parentheses",
+      "submissionId": "1767724879",
+      "title": "Valid Parentheses"
+    },
+    {
+      "code": "class Solution {\n    public int removeDuplicates(int[] nums) {\n        int k = 1;\n        int num = nums[0];\n\n        for(int i = 1; i< nums.length; i++) {\n            if(nums[i] != num){\n                nums[k++] = nums[i];\n                num = nums[i];\n            }\n        }\n\n        return k;\n    }\n}",
+      "lang": "java",
+      "slug": "remove-duplicates-from-sorted-array",
+      "submissionId": "1727498377",
+      "title": "Remove Duplicates from Sorted Array"
+    },
+    {
+      "code": "class Solution {\n    public int search(int[] nums, int target) {\n        boolean saral = false;\n        int left = 0;\n        int right = nums.length - 1;\n        while(left <= right){\n            int mid = (left + right) / 2;\n            if(nums[left] < nums[right]) saral = true;\n            if(nums[left] == target) return left;\n            if(nums[right] == target) return right;\n            if(!saral){\n                if(nums[mid] == target) return mid;\n                else if(nums[mid] > nums[left]){\n                    if(target < nums[mid] && target >= nums[left]) right = mid - 1;\n                    else left = mid + 1;\n                }\n                else{\n                    if(target > nums[mid] && target <= nums[left]) left = mid + 1;\n                    else right = mid - 1;\n                }\n            }\n            else{\n                if(nums[mid] == target) return mid;\n                else if(target > nums[mid]) left = mid + 1;\n                else right = mid - 1;\n            }\n        }\n\n        return -1;\n    }\n}",
+      "lang": "java",
+      "slug": "search-in-rotated-sorted-array",
+      "submissionId": "520649168",
+      "title": "Search in Rotated Sorted Array"
+    },
+    {
+      "code": "class Solution {\n    public String countAndSay(int n) {\n        if (n == 1) {\n            return \"1\";\n        }\n        String s = countAndSay(n - 1);\n        int count = 1;\n        char letter = s.charAt(0);\n        String res = \"\";\n        for (int i = 1; i < s.length(); i++) {\n            if (s.charAt(i) == letter) {\n                count++;\n            } else {\n                res = res + String.valueOf(count) + letter;\n                count = 1;\n                letter = s.charAt(i);\n            }\n        }\n        res = res + String.valueOf(count) + letter;\n        return res;\n    }\n}",
+      "lang": "java",
+      "slug": "count-and-say",
+      "submissionId": "453617556",
+      "title": "Count and Say"
+    },
+    {
+      "code": "class Solution {\n    public int firstMissingPositive(int[] nums) {\n        boolean arr[] = new boolean[nums.length];\n        int n = nums.length;\n\n        for(int i = 0 ; i < n;i++){\n            if(nums[i] > 0 && nums[i] <= n) arr[nums[i]-1] = true;\n        }\n\n        for(int i = 0; i< n; i++){\n            if(!arr[i]) return i+1;\n        }\n        return n+1;\n    }\n}",
+      "lang": "java",
+      "slug": "first-missing-positive",
+      "submissionId": "1741502586",
+      "title": "First Missing Positive"
+    },
+    {
+      "code": "class Solution {\n    public List<List<String>> groupAnagrams(String[] strs) {\n                       Map<String, List<String>> anagramMap = new HashMap<>();\n\n        // 2. Iterate through each string in the input array\n        for (String str : strs) {\n            \n            int[] charCount = new int[26];\n            for(char c: str.toCharArray()) {\n                charCount[c - 'a']++;\n            } \n\n            StringBuilder builder = new StringBuilder();\n            for (int i = 0; i< 26; i++){\n                if(charCount[i] > 0){\n                    char ch = (char) (i + 'a');\n                    builder.append(ch).append(\":\").append(charCount[i]).append(\",\");\n                }\n            }\n\n            String key = builder.toString();\n\n            anagramMap.putIfAbsent(key, new ArrayList<>());\n            anagramMap.get(key).add(str);\n\n        }\n        return new ArrayList<>(anagramMap.values());\n    }\n}",
+      "lang": "java",
+      "slug": "group-anagrams",
+      "submissionId": "2171735922",
+      "title": "Group Anagrams"
+    },
+    {
+      "code": "class Solution {\n    public int[][] merge(int[][] intervals) {\n        Arrays.sort(intervals, (a,b) -> a[0] - b[0]);\n\n        int i = 1;\n        int small = intervals[0][0], big = intervals[0][1];\n\n        List<int[]> merges = new ArrayList<>();\n\n        while(i < intervals.length){\n            if(intervals[i][0] <= big){\n                big = big > intervals[i][1] ? big : intervals[i][1];\n            }\n            else{\n                merges.add(new int[]{small, big});\n                small = intervals[i][0];\n                big = intervals[i][1];\n            }\n            i++;\n        }\n        merges.add(new int[]{small, big});\n        int res[][] = new int[merges.size()][2];\n        res = merges.toArray(res);\n        return res;\n    }\n}",
+      "lang": "java",
+      "slug": "merge-intervals",
+      "submissionId": "425410149",
+      "title": "Merge Intervals"
+    },
+    {
+      "code": "class Solution {\n    public boolean searchMatrix(int[][] mat, int target) {\n        \n        int r = mat.length;\n        if(r == 0) return false;\n        int c = mat[0].length;\n        if(c == 0 ) return false;\n        int j = c-1;\n        int left = 0;\n        int right = r-1;\n        int row;\n        if(mat[left][j] == target) return true;\n        while(left < right){\n            int mid = (left + right) / 2;\n            if(mat[mid][j] == target) return true;\n            if(mat[mid][j] < target) left = mid+1;\n\n            else right = mid;\n\n        }\n        \n        row = left;\n        left = 0;\n        right = c-1;\n        while(left < right) {\n            int mid = (left + right) / 2;\n            if (mat[row][mid] == target) return true;\n            else if (mat[row][mid] > target) right = mid - 1;\n            else left = mid + 1;\n        }\n        if(mat[row][left] == target) return true;\n        return false;\n    }\n}",
+      "lang": "java",
+      "slug": "search-a-2d-matrix",
+      "submissionId": "423237629",
+      "title": "Search a 2D Matrix"
+    },
+    {
+      "code": "class Solution {\n    public void merge(int[] nums1, int m, int[] nums2, int n) {\n        int i = m-1;\n        int j = n -1;\n        int k = m + n -1;\n\n        while(j >= 0){\n            if(i >= 0 && nums1[i] > nums2[j]){\n                nums1[k--] = nums1[i--];\n            } else {\n                nums1[k--] = nums2[j--];\n            }\n        }\n    }\n}",
+      "lang": "java",
+      "slug": "merge-sorted-array",
+      "submissionId": "1761827467",
+      "title": "Merge Sorted Array"
+    },
+    {
+      "code": "class Solution {\n    public int maxProfit(int[] prices) {\n        int profit = 0;\n        int min = prices[0];\n        for (int i = 1 ; i< prices.length; i++ ){\n            if(prices[i] - min > profit) {\n                profit = prices[i] - min;\n            } else if(prices[i] < min) {\n                min = prices[i];\n            }\n        }\n        return profit;\n    }\n}",
+      "lang": "java",
+      "slug": "best-time-to-buy-and-sell-stock",
+      "submissionId": "1741448238",
+      "title": "Best Time to Buy and Sell Stock"
+    },
+    {
+      "code": "class Solution {\n    public int maxProfit(int[] prices) {\n        int profit = 0;\n        int t;\n        for(int i = prices.length-1; i > 0; i--) {\n            t = prices[i] - prices[i - 1];\n\n            if(t > 0){\n                profit += t;\n            }\n        }\n\n        return profit;\n    }\n}",
+      "lang": "java",
+      "slug": "best-time-to-buy-and-sell-stock-ii",
+      "submissionId": "1741460933",
+      "title": "Best Time to Buy and Sell Stock II"
+    },
+    {
+      "code": "class Solution {\n    public boolean isPalindrome(String s) {\nchar arr[] = s.toLowerCase().replaceAll(\"[^a-z0-9]\", \"\").toCharArray();\n        int i = 0;\n        int j = arr.length - 1;\n        System.out.println(arr);\n        while(i < j){\n\n            if(arr[i] == arr[j]) {\n                i++;\n                j--;\n                continue;}\n            else return false;\n\n        }\n        return true;\n    }\n}",
+      "lang": "java",
+      "slug": "valid-palindrome",
+      "submissionId": "1741530441",
+      "title": "Valid Palindrome"
+    },
+    {
+      "code": "class Solution {\n    public int singleNumber(int[] nums) {\n        int op = 0;\n\n        for(int n: nums){\n            op = op ^ n;\n        }\n        return op;\n    }\n}",
+      "lang": "java",
+      "slug": "single-number",
+      "submissionId": "1761566491",
+      "title": "Single Number"
+    },
+    {
+      "code": "import java.lang.String;\nclass Solution {\n    public String reverseWords(String s) {\n\n        String arr[] = s.trim().split(\" \", -1);\n        String temp;\n        int c = 0;\n        for(int i = 0; i < arr.length; i++){\n            temp = arr[i].trim();\n            if(temp.isEmpty()) continue;\n            else {\n                arr[c] = temp;\n                c++;\n            }\n        }\n\n        \n        for(int i = 0; i< (int)(c / 2); i++){\n            int j = c - 1 - i;\n            temp = arr[i];\n            arr[i] = arr[j];\n            arr[j] = temp;\n        }\n        return String.join(\" \", Arrays.copyOfRange(arr, 0, c));\n    }\n}",
+      "lang": "java",
+      "slug": "reverse-words-in-a-string",
+      "submissionId": "1746730169",
+      "title": "Reverse Words in a String"
+    },
+    {
+      "code": "/**\n * Definition for singly-linked list.\n * public class ListNode {\n *     int val;\n *     ListNode next;\n *     ListNode(int x) {\n *         val = x;\n *         next = null;\n *     }\n * }\n */\npublic class Solution {\n    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {\n        ListNode one = headA, two = headB;\n\n        while(one != two){\n            one = one == null ? headB : one.next;\n            two = two == null ? headA : two.next;\n        }\n        return one;\n    }\n}",
+      "lang": "java",
+      "slug": "intersection-of-two-linked-lists",
+      "submissionId": "1767717531",
+      "title": "Intersection of Two Linked Lists"
+    },
+    {
+      "code": "class Solution {\n    public int majorityElement(int[] nums) {\n        int a = nums[0];\n        int count = 1;\n        for(int i = 1; i< nums.length; i++){\n            if(nums[i] == a) count++;\n            else count--;\n\n            if(count == 0){\n                a = nums[i];\n                count = 1;\n            }\n        }\n        return a;\n    }\n}",
+      "lang": "java",
+      "slug": "majority-element",
+      "submissionId": "1727492784",
+      "title": "Majority Element"
+    },
+    {
+      "code": "class Solution {\n    public void rotate(int[] nums, int k) {\n        int n = nums.length;\n        k = k % n;\n\n        int i = 0;\n        int r;\n        int t;\n        int s = 0;\n        if(k != 0) {\n        if (k * 2 != n) {\n            for (int c = 1; c < n; c++) {\n                \n                r = (i + k) % n;\n\n                if(r == s){\n                    s++;\n                    i = s;\n                } else {\n                t = nums[s];\n                nums[s] = nums[r];\n                nums[r] = t;\n                i = r;\n                }\n            }\n        } else {\n            for (int j = 0; j < k; j++) {\n                t = nums[j];\n                nums[j] = nums[j + k];\n                nums[j + k] = t;\n            }\n        }\n        }\n\n    }\n}\n",
+      "lang": "java",
+      "slug": "rotate-array",
+      "submissionId": "1729472625",
+      "title": "Rotate Array"
+    },
+    {
+      "code": "class Solution {\n    public int reverseBits(int n) {\n        int reverse = 0;\n        int m = Integer.MAX_VALUE;\n        while(m > 0){\n            reverse = reverse << 1;\n            if(n % 2 != 0){\n                reverse = reverse | 1;\n            }\n            n = n >> 1;\n            m = m >> 1;\n        }\n        return reverse << 1;\n    }\n}",
+      "lang": "java",
+      "slug": "reverse-bits",
+      "submissionId": "1761651013",
+      "title": "Reverse Bits"
+    },
+    {
+      "code": "class Solution {\n    public int hammingWeight(int n) {\n        int count = 0;\n        while(n > 0){\n            if(n % 2 !=0){\n                count++;\n            }\n            n = n >> 1;\n        }\n        return count;\n    }\n}",
+      "lang": "java",
+      "slug": "number-of-1-bits",
+      "submissionId": "1761583228",
+      "title": "Number of 1 Bits"
+    },
+    {
+      "code": "class Solution {\n    public boolean isIsomorphic(String s, String t) {\n        HashMap<Character,Character> map = new HashMap<>();\n        HashMap<Character,Character> amap = new HashMap<>();\n        Character a;\n        Character b;\n        for(int i = 0; i< s.length(); i++){\n            a = Character.valueOf(s.charAt(i));\n            b = Character.valueOf(t.charAt(i));\n\n            if(map.containsKey(a)){\n                if(map.get(a) != b) return false;\n            } else if (amap.containsKey(b)) {\n                if (amap.get(b) != a) return false;\n            } else{\n                map.put(a, b);\n                amap.put(b, a);\n            }\n        }\n        return true;\n    }\n}",
+      "lang": "java",
+      "slug": "isomorphic-strings",
+      "submissionId": "1761364182",
+      "title": "Isomorphic Strings"
+    },
+    {
+      "code": "\n\nimport java.lang.reflect.Array;\nimport java.util.ArrayList;\nimport java.util.Collection;\nimport java.util.Scanner;\n\npublic class Solution {\n\n    public static int findKthLargest(int[] arr, int k){\n        int n = arr.length;\n\n        int[] heap = new int[k];\n        heap[0] = arr[0];\n        for(int i = 1; i < k; i++){\n            heap[i] = arr[i];\n            int child = i;\n            int parent = (i + 1) / 2 - 1 ;\n\n            while(parent >= 0 && heap[parent] > heap[child]){\n                swap(heap, parent, child);\n                child = parent;\n                parent = (parent + 1) / 2 - 1;\n            }\n        }\n        for(int i = k ; i < n; i++){\n            if(heap[0] < arr[i]){\n                heap[0] = arr[i];\n                adjustDown(heap, 0);\n            }\n        }\n        return heap[0];\n    }\n\n    public static void adjustDown(int[] arr, int parent){\n        int size = arr.length - 1;\n        int left = parent * 2 + 1;\n        int right = parent * 2 + 2;\n        int max;\n        if(right <= size){\n            if(arr[right] < arr[left]) max = right;\n            else max = left;\n\n            if(arr[max] < arr[parent]) {\n                swap(arr, parent, max);\n                if(max * 2 + 1 <= size) adjustDown(arr, max);\n            }\n        }\n        else if(left <= size){\n            if(arr[left] < arr[parent]){\n                swap(arr, left, parent);\n            }\n        }\n    }\n\n    public static void swap(int[] arr, int j, int i){\n        int temp = arr[j];\n        arr[j] = arr[i];\n        arr[i] = temp;\n    }\n\n    \n\n}\n",
+      "lang": "java",
+      "slug": "kth-largest-element-in-an-array",
+      "submissionId": "417052331",
+      "title": "Kth Largest Element in an Array"
+    },
+    {
+      "code": "class Solution {\n    public boolean containsNearbyDuplicate(int[] nums, int k) {\n        HashSet<Integer> set = new HashSet<>();\n        int n = nums.length;\n        for(int i = 0; i<= k && i <n; i++){\n            if(set.contains(nums[i])) return true;\n            set.add(nums[i]);\n        }\n        for(int i = k+1; i < n; i++){\n            set.remove(nums[i-k-1]);\n            if(set.contains(nums[i])) return true;\n            set.add(nums[i]);\n        }\n        return false;\n    }\n}",
+      "lang": "java",
+      "slug": "contains-duplicate-ii",
+      "submissionId": "1761863933",
+      "title": "Contains Duplicate II"
+    },
+    {
+      "code": "class Solution {\n    public int[] productExceptSelf(int[] nums) {\n        int arr[] = new int[nums.length];\n        \n        int product = 1;\n\n        for(int i = 0 ; i< nums.length; i++){\n            arr[i] = product;\n            product *= nums[i];\n        }\n\n        product = 1;\n        for(int i = nums.length - 1; i>=0 ;i--){\n            arr[i] *= product;\n            product *= nums[i];\n        }\n\n        return arr;\n    }\n}",
+      "lang": "java",
+      "slug": "product-of-array-except-self",
+      "submissionId": "1738497901",
+      "title": "Product of Array Except Self"
+    },
+    {
+      "code": "class Solution {\n    public void moveZeroes(int[] nums) {\n\n        int j = 0;\n        for(int i = 0; i < nums.length ; i++){\n            if(nums[i] != 0 ){\n                if(i != j){\n                nums[j] = nums[i];\n                nums[i] = 0;\n                }\n                j++;\n            }\n        }\n\n    }\n}",
+      "lang": "java",
+      "slug": "move-zeroes",
+      "submissionId": "1719013925",
+      "title": "Move Zeroes"
+    },
+    {
+      "code": "class Solution {\n    public int findDuplicate(int[] arr) {\n        int dupli = -1;\n        int n = arr.length;\n        for(int i = 0 ; i < n ; i++){\n            int index = arr[i] % n;\n            if(arr[index] < n * 2){\n                arr[index] += n;\n            }\n        }\n\n        for(int i = 0 ;i < n ;i++) {\n            if (arr[i] / n == 2) {\n                dupli = i;\n            }\n        }\n\n        for(int i = 0 ;i < n ;i++) {\n            arr[i] = arr[i] % n;\n        }\n\n        return dupli;\n    }\n}",
+      "lang": "java",
+      "slug": "find-the-duplicate-number",
+      "submissionId": "419837645",
+      "title": "Find the Duplicate Number"
+    },
+    {
+      "code": "class NumArray {\n    int [] sums;\n    public NumArray(int[] nums) {\n        int sum = 0; \n        sums = new int[nums.length];\n        for(int i = 0; i< nums.length; i++){\n            sum += nums[i];\n            sums[i] = sum;\n        }\n\n    }\n    \n    public int sumRange(int left, int right) {\n        if(left >= 1){\n            return sums[right] - (sums[left-1]);\n        }\n        return sums[right];\n    }\n}\n\n/**\n * Your NumArray object will be instantiated and called as such:\n * NumArray obj = new NumArray(nums);\n * int param_1 = obj.sumRange(left,right);\n */",
+      "lang": "java",
+      "slug": "range-sum-query-immutable",
+      "submissionId": "1761900082",
+      "title": "Range Sum Query - Immutable"
+    },
+    {
+      "code": "class Solution {\n    public boolean increasingTriplet(int[] nums) {\n        double max = Double.NEGATIVE_INFINITY;\n        double max2 = Double.NEGATIVE_INFINITY;\n\n        for (int i = nums.length - 1; i >= 0; i--) {\n            if (nums[i] < max2)\n                return true;\n\n            if (nums[i] >= max)\n                max = nums[i];\n            else if (nums[i] > max2)\n                max2 = nums[i];\n\n        }\n\n        return false;\n    }\n}",
+      "lang": "java",
+      "slug": "increasing-triplet-subsequence",
+      "submissionId": "1741497268",
+      "title": "Increasing Triplet Subsequence"
+    },
+    {
+      "code": "class Solution {\n    public int[] countBits(int n) {\n        int counts[] = new int[n+1];\n\n        for(int i = 1; i <= n;i++){\n            if(i % 2!=0) counts[i]= 1;\n            counts[i] += counts[i >> 1];\n        }\n        return counts;\n    }\n}",
+      "lang": "java",
+      "slug": "counting-bits",
+      "submissionId": "1761619730",
+      "title": "Counting Bits"
+    },
+    {
+      "code": "class Solution {\n    public void reverseString(char[] s) {\n        int n = s.length;\n        for(int i = 0; i < n / 2;i++){\n            char temp = s[i];\n            s[i] = s[n-i-1];\n            s[n-i-1] = temp;\n        }\n    }\n}",
+      "lang": "java",
+      "slug": "reverse-string",
+      "submissionId": "423551112",
+      "title": "Reverse String"
+    },
+    {
+      "code": "class Solution {\n    public boolean canConstruct(String ransomNote, String magazine) {\n                HashMap<Character, Integer> map = new HashMap<>();\n        Character a;\n        for(int i = 0 ;i < magazine.length(); i++){\n            a = Character.valueOf(magazine.charAt(i));\n            if(map.containsKey(a)){\n                map.put(a, map.get(a) + 1);\n            } else map.put(a, 1);\n        }\n        Integer num;\n        for(int i = 0; i< ransomNote.length(); i++) {\n            a = Character.valueOf(ransomNote.charAt(i));\n            \n            if(map.containsKey(a) && map.get(a) != 0){\n                map.put(a, map.get(a) - 1);\n            } else return false;\n            \n        }\n        return true;\n    }\n}",
+      "lang": "java",
+      "slug": "ransom-note",
+      "submissionId": "1761374228",
+      "title": "Ransom Note"
+    },
+    {
+      "code": "class Solution {\n    public boolean isSubsequence(String s, String t) {\n        int i = 0;\n        int j = 0;\n        for( j = 0 ;j < t.length() && i < s.length(); j++){\n            if(t.charAt(j) == s.charAt(i)) i++;\n        }\n\n        if(i == s.length()) return true;\n        else return false;\n    }\n}",
+      "lang": "java",
+      "slug": "is-subsequence",
+      "submissionId": "1741535459",
+      "title": "Is Subsequence"
+    },
+    {
+      "code": "class Solution {\n    public double findMaxAverage(int[] nums, int k) {\n        double max = Double.NEGATIVE_INFINITY;\n        double sum = 0;\n        for(int i = 0; i<k; i++){\n            sum += nums[i];\n        }\n        max = sum / k;\n        for(int i = k; i< nums.length; i++) {\n            sum = sum - (nums[i-k]);\n            sum = sum + nums[i];\n            if(sum / k > max) max = sum / k;\n        }\n        return max;\n    }\n}",
+      "lang": "java",
+      "slug": "maximum-average-subarray-i",
+      "submissionId": "1761916063",
+      "title": "Maximum Average Subarray I"
+    },
+    {
+      "code": "class MyHashMap {\n    int keys[];\n    int values[];\n    public MyHashMap() {\n        keys = new int[10000000];\n        values = new int[10000000];\n        for(int i = 0 ;i < keys.length; i++) {\n            keys[i] = -1;\n            values[i] = -1;\n        }\n    }\n    \n    public void put(int key, int value) {\n        keys[key] = key;\n        values[key] = value;\n    }\n    \n    public int get(int key) {\n        return values[key];\n    }\n    \n    public void remove(int key) {\n        keys[key] = -1;\n        values[key] = -1;\n    }\n}\n\n/**\n * Your MyHashMap object will be instantiated and called as such:\n * MyHashMap obj = new MyHashMap();\n * obj.put(key,value);\n * int param_2 = obj.get(key);\n * obj.remove(key);\n */",
+      "lang": "java",
+      "slug": "design-hashmap",
+      "submissionId": "1761267754",
+      "title": "Design HashMap"
+    },
+    {
+      "code": "/**\n * Definition for singly-linked list.\n * public class ListNode {\n *     int val;\n *     ListNode next;\n *     ListNode() {}\n *     ListNode(int val) { this.val = val; }\n *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }\n * }\n */\nclass Solution {\n    public ListNode middleNode(ListNode head) {\n        ListNode slow = head;\n        ListNode fast = head;\n\n        while(true){\n            if(fast.next == null) return slow;\n            slow = slow.next;\n            fast = fast.next;\n\n            if(fast.next == null) return slow;\n            fast = fast.next;\n        }\n    }\n}",
+      "lang": "java",
+      "slug": "middle-of-the-linked-list",
+      "submissionId": "1761920637",
+      "title": "Middle of the Linked List"
+    },
+    {
+      "code": "class Solution {\n    public String removeDuplicates(String s) {\n        char stack[] = new char[s.length()];\n        char c;\n        int pointer = -1;\n        for(int i = 0; i< s.length(); i++){\n            c = s.charAt(i);\n            if(pointer == -1){\n                stack[++pointer] = c;\n            } else if(c == stack[pointer]) pointer--;\n            else {\n                stack[++pointer] = c;\n            }\n        }\n\n        return pointer >-1 ? new String(stack, 0, pointer + 1): \"\";\n    }\n}",
+      "lang": "java",
+      "slug": "remove-all-adjacent-duplicates-in-string",
+      "submissionId": "1767733499",
+      "title": "Remove All Adjacent Duplicates In String"
+    },
+    {
+      "code": "\n\nimport java.util.Map.Entry;\nclass Solution {\n    public int maxNumberOfBalloons(String text) {\n        HashMap<Character, Integer> map = new HashMap<>();\n        String balloon = \"balloon\";\n        HashMap<Character, Integer> balloonMap = new HashMap<>();\n        Character c;\n        for(int i = 0; i< balloon.length(); i++){\n            c = Character.valueOf(balloon.charAt(i));\n                if (balloonMap.containsKey(c)){\n                    balloonMap.put(c, balloonMap.get(c) + 1);\n                } else{\n                    balloonMap.put(c, 1);\n                }\n\n        }\n\n        for(int i = 0; i< text.length(); i++){\n            c = Character.valueOf(text.charAt(i));\n            if(balloon.indexOf(c) !=-1){\n                if (map.containsKey(c)){\n                    map.put(c, map.get(c) + 1);\n                } else{\n                    map.put(c, 1);\n                }\n            }\n        }\n        Integer min = Integer.MAX_VALUE;\n        for(Entry<Character, Integer> e: balloonMap.entrySet()){\n\n            if(!map.containsKey(e.getKey())) return 0;\n            else {\n                map.put(e.getKey(), map.get(e.getKey()) / e.getValue());\n            }\n        }\n        for(Entry<Character, Integer> num: map.entrySet()){\n            if(num.getValue() < min) min = num.getValue();\n        }\n\n        return min;\n    }\n}",
+      "lang": "java",
+      "slug": "maximum-number-of-balloons",
+      "submissionId": "1761306026",
+      "title": "Maximum Number of Balloons"
+    },
+    {
+      "code": "class Solution {\n    public int numIdenticalPairs(int[] nums) {\n        HashMap<Integer, Integer> map = new HashMap<>();\n\n        Integer i;\n        for(int num: nums) {\n            i = Integer.valueOf(num);\n            if(map.containsKey(i)){\n                map.put(i, map.get(i) + 1);\n            } else {map.put(i, 1);}\n        }\n\n        int pairs = 0;\n        for(Integer n: map.values()){\n            pairs += ((n-1) * n / 2);\n        }\n        return pairs;\n    }\n}\n\n",
+      "lang": "java",
+      "slug": "number-of-good-pairs",
+      "submissionId": "1761352815",
+      "title": "Number of Good Pairs"
+    },
+    {
+      "code": "class Solution {\n    public long zeroFilledSubarray(int[] nums) {\n        long total = 0;\n        long local = 0;\n        long t = 0;\n        for(int i = 0; i < nums.length; i++){\n            if(nums[i] == 0){\n                t++;\n                local += t;\n            } else {\n                total += local;\n                local = 0;\n                t = 0;\n            }\n        }\n\n        total += local;\n        return total;\n    }\n}",
+      "lang": "java",
+      "slug": "number-of-zero-filled-subarrays",
+      "submissionId": "1741471901",
+      "title": "Number of Zero-Filled Subarrays"
+    }
+  ],
+  "failed": []
+}
