@@ -55,6 +55,7 @@ On `https://leetcode.com/problemset/` (or any LeetCode page), run **one** `Runti
 
 ```bash
 python3 scripts/import_leetcode_submissions.py
+python3 scripts/fix_leetcode_java_solutions.py   # imports, ListNode, smoke mains
 python3 scripts/build_deep_hints.py   # extend _HINTS for new slug, then:
 python3 scripts/generate_revision_cards.py
 python3 scripts/render_dsa_track.py

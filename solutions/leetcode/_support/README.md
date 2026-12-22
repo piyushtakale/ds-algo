@@ -1,0 +1,1 @@
+Optional shared `ListNode` for batch experiments. Per-problem `Solution.java` files embed their own `ListNode` when needed so each folder compiles standalone in the IDE.
